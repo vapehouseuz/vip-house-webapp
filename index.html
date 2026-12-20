@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAPE HOUSE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;
+ text-align:center;
+ background:#191919;
+ border-bottom:1px solid #333;
+}
+h1{color:#d6ad65;letter-spacing:4px}
+select{
+ padding:10px;
+ border-radius:8px;
+ background:#222;
+ color:white;
+ border:1px solid #555;
+}
+main{text-align:center;padding:50px 20px}
+h2{font-size:28px;color:#d6ad65}
+p{color:#aaa;line-height:1.6}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>VAPE HOUSE</h1>
+<select id="language" onchange="changeLanguage()">
+<option value="ru">Русский</option>
+<option value="uz">O‘zbekcha</option>
+<option value="uzc">Ўзбекча</option>
+</select>
+</header>
+<main>
+<h2 id="welcome">Добро пожаловать в VAPE HOUSE</h2>
+<p id="description">Официальная страница нашего магазина.</p>
+</main>
+<footer>VAPE HOUSE © 2026</footer>
+<script>
+const translations={
+ru:["Добро пожаловать в VAPE HOUSE","Официальная страница нашего магазина."],
+uz:["VAPE HOUSE ga xush kelibsiz","Do‘konimizning rasmiy sahifasi."],
+uzc:["VAPE HOUSE га хуш келибсиз","Дўконимизнинг расмий саҳифаси."]
+};
+function changeLanguage(){
+let lang=document.getElementById("language").value;
+document.getElementById("welcome").textContent=translations[lang][0];
+document.getElementById("description").textContent=translations[lang][1];
+}
+</script>
+</body>
+</html>
